@@ -1,0 +1,11 @@
+{
+  "name": "MIL CAMERA V3 \u2014 Vision Lab",
+  "short_name": "MIL CAMERA V3",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07111d",
+  "theme_color": "#07111d",
+  "description": "Camera cu filtre vizuale \u0219i procesare video \u00een timp real.",
+  "icons": []
+}

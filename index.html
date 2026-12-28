@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111d">
+  <meta name="description" content="MIL CAMERA — camera cu filtre vizuale Night, Infrared, Thermal, X-Ray, Mist și Cyberpunk.">
+  <title>MIL CAMERA V3 — Vision Lab</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="MIL CAMERA home"><span class="brand-mark">M</span><span>MIL<span class="brand-accent">CAMERA</span><small>VISION LAB / V3</small></span></a>
+      <div class="top-actions">
+        <span class="live-dot" id="statusDot"></span><span id="statusText">CAMERA OFFLINE</span>
+        <button class="icon-btn" id="installBtn" hidden title="Instalează aplicația">⇩</button>
+        <button class="icon-btn" id="settingsBtn" title="Setări">⚙</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow">COMPUTATIONAL CAMERA SYSTEM</p><h1>See beyond<br><em>the ordinary.</em></h1><p class="sub">Instrument de observare cu procesare video în timp real.</p></div>
+        <div class="hero-chip">V3.0 <span>●</span> COMPUTATIONAL ENGINE</div>
+      </section>
+
+      <section class="viewer-wrap">
+        <div class="viewer-head"><div><span class="tiny-label">LIVE FEED</span><strong id="modeTitle">NORMAL VISION</strong></div><div class="viewer-tools"><span id="resolution">—</span><span class="rec-indicator" id="recIndicator">● REC</span></div></div>
+        <div class="viewer" id="viewer">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="output"></canvas>
+          <div class="scanline"></div>
+          <div class="viewer-overlay"><span id="overlayMode">NORMAL</span><span id="clock">00:00:00</span></div>
+          <div class="placeholder" id="placeholder"><div class="aperture">◎</div><strong>CAMERA READY</strong><span>Apasă START CAMERA pentru a începe.</span></div>
+        </div>
+        <div class="main-controls">
+          <button class="primary-btn" id="startBtn"><span>▶</span> START CAMERA</button>
+          <button class="control-btn" id="switchBtn" title="Schimbă camera" disabled>⇄</button>
+          <button class="control-btn" id="flashBtn" title="Lanternă" disabled>☼</button>
+          <button class="control-btn" id="photoBtn" title="Fotografie" disabled>◎</button>
+          <button class="control-btn" id="recordBtn" title="Înregistrare" disabled>●</button>
+        </div>
+        <div class="capture-status" id="captureStatus">Fotografiile și videoclipurile se salvează pe dispozitiv.</div>
+      </section>
+
+      <section class="modes-section">
+        <div class="section-heading"><div><p class="eyebrow">IMAGE PROCESSING</p><h2>Vision modes</h2></div><span class="count">12 MODES</span></div>
+        <div class="mode-grid">
+          <button class="mode-card active" data-mode="normal"><span class="mode-icon">◉</span><b>Normal</b><small>Original feed</small></button>
+          <button class="mode-card" data-mode="night"><span class="mode-icon green">☾</span><b>Night Vision</b><small>Low-light look</small></button>
+          <button class="mode-card" data-mode="infrared"><span class="mode-icon red">◐</span><b>Infrared</b><small>IR-style filter</small></button>
+          <button class="mode-card" data-mode="thermal"><span class="mode-icon heat">♨</span><b>Thermal</b><small>False-color map</small></button>
+          <button class="mode-card" data-mode="xray"><span class="mode-icon blue">✧</span><b>X-Ray</b><small>Edge scan effect</small></button>
+          <button class="mode-card" data-mode="mist"><span class="mode-icon">≋</span><b>Mist Vision</b><small>Dehaze effect</small></button>
+          <button class="mode-card" data-mode="cyberpunk"><span class="mode-icon pink">⌁</span><b>Cyberpunk</b><small>Neon colors</small></button>
+          <button class="mode-card" data-mode="mono"><span class="mode-icon">◧</span><b>Monochrome</b><small>Black & white</small></button>
+          <button class="mode-card" data-mode="starlight"><span class="mode-icon green">✦</span><b>Starlight</b><small>Low-light enhancement</small></button>
+          <button class="mode-card" data-mode="edge"><span class="mode-icon blue">⌗</span><b>Edge Detect</b><small>Contours & outlines</small></button>
+          <button class="mode-card" data-mode="dehaze"><span class="mode-icon">≋</span><b>Dehaze Pro</b><small>Contrast recovery</small></button>
+          <button class="mode-card" data-mode="amber"><span class="mode-icon heat">◉</span><b>Amber Scope</b><small>Low-light amber</small></button>
+        </div>
+        <div class="notice"><b>Notă privind senzorii:</b> filtrele Night, Thermal, Infrared și X-Ray sunt efecte software aplicate imaginii camerei. Nu detectează căldură reală, radiație infraroșie și nu văd prin obiecte, haine sau pereți. Pentru aceste funcții sunt necesari senzori hardware specializați.</div>
+      </section>
+
+      <section class="adjust-section">
+        <div class="section-heading"><div><p class="eyebrow">MANUAL TUNING</p><h2>Image controls</h2></div><button class="text-btn" id="resetBtn">RESET</button></div>
+        <div class="sliders">
+          <label><span>Brightness <output id="brightnessVal">100%</output></span><input id="brightness" type="range" min="50" max="200" value="100"></label>
+          <label><span>Contrast <output id="contrastVal">100%</output></span><input id="contrast" type="range" min="50" max="200" value="100"></label>
+          <label><span>Saturation <output id="saturationVal">100%</output></span><input id="saturation" type="range" min="0" max="200" value="100"></label>
+          <label><span>Zoom <output id="zoomVal">1.0×</output></span><input id="zoom" type="range" min="1" max="3" step=".1" value="1"></label>
+        </div>
+      </section>
+
+      <section class="hardware-section">
+        <div class="section-heading"><div><p class="eyebrow">EXTENDED HARDWARE</p><h2>External sensor bridge</h2></div><span class="count">BETA</span></div>
+        <div class="hardware-grid">
+          <article class="hardware-card"><span>🌡️</span><b>Thermal camera</b><small>USB-C / UVC or vendor SDK, device-specific</small></article>
+          <article class="hardware-card"><span>◉</span><b>IR camera</b><small>IR-sensitive camera or USB UVC module</small></article>
+          <article class="hardware-card"><span>🔭</span><b>Optical zoom</b><small>Use camera lens capabilities when exposed</small></article>
+        </div>
+        <div class="notice"><b>Conectare hardware:</b> browserul poate accesa unele camere USB UVC prin selectorul de cameră, dar nu poate controla universal module termice/IR. Pentru FLIR, Seek și alte module este necesară integrarea SDK/API oficială și testarea pe modelul exact. Această versiune detectează camerele browserului; nu pretinde că suportă automat orice senzor extern.</div>
+        <div class="hardware-actions"><button class="control-btn" id="listCamerasBtn">⌕</button><button class="text-btn" id="listCamerasText">DETECT CAMERAS</button><span id="cameraListStatus">Camera principală este folosită de browser.</span></div>
+      </section>
+
+      <section class="gallery-section">
+        <div class="section-heading"><div><p class="eyebrow">LOCAL CAPTURES</p><h2>Capture gallery</h2></div><button class="text-btn" id="clearGalleryBtn">CLEAR</button></div>
+        <div class="gallery" id="gallery"><div class="empty-gallery">Nicio captură în această sesiune.</div></div>
+      </section>
+    </main>
+    <footer><span>MIL CAMERA / VISION LAB</span><span>PROCESSING ON DEVICE · NO ACCOUNT</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./js/app.js"></script>
+</body>
+</html>
